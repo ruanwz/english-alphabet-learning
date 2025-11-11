@@ -1,0 +1,1352 @@
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* 头部样式 */
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 0 0 30px 30px;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #ff6b6b;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/* 模式选择器 */
+.mode-selector {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 0 1rem;
+}
+
+.mode-btn {
+    padding: 1rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #666;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mode-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.mode-btn.active {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* 主内容区域 */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+}
+
+.mode-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.mode-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 学习模式样式 */
+.alphabet-display {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.letter-card {
+    background: white;
+    border-radius: 30px;
+    padding: 2.5rem 1.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    display: inline-block;
+    max-width: 600px;
+    width: 100%;
+    transition: transform 0.3s ease;
+    min-width: 320px;
+}
+
+.letter-card:hover {
+    transform: scale(1.02);
+}
+
+.letter-big-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.letter-big {
+    font-size: 5rem;
+    font-weight: 700;
+    color: #ff6b6b;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+    animation: pulse 2s infinite;
+    line-height: 1;
+    margin: 0.2rem 0;
+}
+
+.letter-big.uppercase {
+    font-size: 5rem;
+}
+
+.letter-big.lowercase {
+    font-size: 3.5rem;
+    color: #4facfe;
+    animation: pulse 2s infinite 0.5s;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.letter-phonetic {
+    font-size: 1.5rem;
+    color: #666;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.letter-examples {
+    margin-top: 2rem;
+}
+
+.examples-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    width: 100%;
+}
+
+@media (max-width: 480px) {
+    .examples-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+}
+
+.example-item {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    color: white;
+    padding: 1.2rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.example-item.clickable:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(240, 147, 251, 0.4);
+}
+
+.example-item.clickable:active {
+    transform: translateY(-1px) scale(1.01);
+}
+
+.example-emoji {
+    font-size: 2.2rem;
+    margin-bottom: 0.8rem;
+    animation: bounce 2s infinite;
+    line-height: 1;
+}
+
+.example-word {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    line-height: 1.2;
+    word-wrap: break-word;
+}
+
+.example-meaning {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.example-sound-icon {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    font-size: 1rem;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.example-item.clickable:hover .example-sound-icon {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* 不同的字母使用不同的渐变色 */
+.example-item:nth-child(1) {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+}
+
+.example-item:nth-child(2) {
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+}
+
+.example-item:nth-child(3) {
+    background: linear-gradient(45deg, #43e97b, #38f9d7);
+}
+
+.example-item:nth-child(4) {
+    background: linear-gradient(45deg, #fa709a, #fee140);
+}
+
+/* 控制按钮 */
+.letter-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+.sound-btn {
+    background: linear-gradient(45deg, #fa709a, #fee140);
+    animation: soundPulse 2s infinite;
+}
+
+/* 语音选择器样式 */
+.voice-selector {
+    text-align: center;
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.voice-selector label {
+    color: #666;
+    font-weight: 600;
+    margin-right: 1rem;
+    font-size: 1.1rem;
+}
+
+.voice-dropdown {
+    padding: 0.8rem 1rem;
+    border: 2px solid #4facfe;
+    border-radius: 10px;
+    background: white;
+    color: #333;
+    font-size: 1rem;
+    font-family: 'Fredoka', sans-serif;
+    min-width: 200px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.voice-dropdown:hover {
+    border-color: #ff6b6b;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.voice-dropdown:focus {
+    outline: none;
+    border-color: #ff6b6b;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+}
+
+@keyframes soundPulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        box-shadow: 0 4px 25px rgba(250, 112, 154, 0.4);
+    }
+}
+
+/* 字母网格 */
+.alphabet-grid {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.grid-title {
+    text-align: center;
+    font-size: 1.3rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.letters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 0.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.letter-grid-item {
+    background: linear-gradient(45deg, #a8edea, #fed6e3);
+    border: none;
+    border-radius: 10px;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.letter-grid-item:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.letter-grid-item.active {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* 练习模式样式 */
+.practice-area {
+    background: white;
+    border-radius: 30px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.practice-area h3 {
+    color: #ff6b6b;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+/* 大小写选择器 */
+.case-selector {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.case-toggle {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.case-toggle input[type="radio"] {
+    display: none;
+}
+
+.case-option {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.3s ease;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.case-toggle input[type="radio"]:checked + .case-option {
+    border-color: #ff6b6b;
+    color: white;
+    background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    transform: scale(1.05);
+}
+
+.case-option.uppercase {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.case-option.lowercase {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.case-toggle:hover .case-option {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.practice-letter-display {
+    margin-bottom: 2rem;
+}
+
+.practice-letter {
+    font-size: 4rem;
+    font-weight: 700;
+    color: #4facfe;
+    margin-bottom: 1rem;
+}
+
+.writing-guide {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.writing-canvas {
+    border: 3px dashed #4facfe;
+    border-radius: 15px;
+    background: #f8f9fa;
+    cursor: crosshair;
+    margin: 2rem auto;
+    display: block;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.practice-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* 游戏模式样式 */
+.game-area {
+    background: white;
+    border-radius: 30px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.game-area h3 {
+    color: #ff6b6b;
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+}
+
+/* 游戏选择器 */
+.game-selector {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.game-selector h3 {
+    color: #ff6b6b;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.game-type-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.game-type-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.game-type-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.game-type-btn.active {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+    transform: scale(1.05);
+}
+
+/* 游戏内容区域 */
+.game-content {
+    display: none;
+}
+
+.game-content.active {
+    display: block;
+}
+
+/* 贪吃蛇游戏样式 */
+.snake-game-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+#snake-canvas {
+    border: 3px solid #4facfe;
+    border-radius: 15px;
+    background: #f8f9fa;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    touch-action: none; /* 防止触摸时页面滚动 */
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.game-overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 2rem;
+}
+
+.overlay-content h3 {
+    color: #ff6b6b;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.overlay-content p {
+    color: #666;
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+}
+
+/* 拖动控制指示器 */
+.drag-indicator {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(79, 172, 254, 0.2);
+    color: #4facfe;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* 拖动轨迹效果 */
+.drag-trail {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 107, 107, 0.3);
+    pointer-events: none;
+    animation: fadeOut 0.5s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+@keyframes collectPulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    background: linear-gradient(45deg, #a8edea, #fed6e3);
+    padding: 0.8rem 1.2rem;
+    border-radius: 20px;
+    font-weight: 600;
+    color: #333;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.snake-controls {
+    margin-top: 1.5rem;
+}
+
+.control-info {
+    margin-bottom: 1rem;
+}
+
+.control-info p {
+    color: #666;
+    font-size: 1rem;
+}
+
+.mobile-controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.horizontal-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.snake-control {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    font-size: 1.5rem;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.snake-control:hover {
+    transform: scale(1.1);
+}
+
+.snake-control:active {
+    transform: scale(0.95);
+}
+
+/* 响应式设计 - 移动端显示控制按钮 */
+@media (max-width: 768px) {
+    .mobile-controls {
+        display: flex;
+    }
+
+    .control-info {
+        display: none;
+    }
+
+    #snake-canvas,
+    .game-overlay {
+        width: 350px;
+        height: 350px;
+    }
+
+    .game-type-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .game-stats {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .drag-indicator {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #snake-canvas,
+    .game-overlay {
+        width: 320px;
+        height: 320px;
+    }
+}
+
+/* 大屏幕优化 */
+@media (min-width: 1200px) {
+    #snake-canvas,
+    .game-overlay {
+        width: 700px;
+        height: 700px;
+    }
+}
+
+.game-instruction {
+    margin-bottom: 2rem;
+}
+
+.game-instruction p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.game-score {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4facfe;
+}
+
+.game-letters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+.game-letter-btn {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border: none;
+    border-radius: 15px;
+    padding: 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.game-letter-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.game-letter-btn.correct {
+    background: linear-gradient(45deg, #56ab2f, #a8e063);
+    animation: correctAnswer 0.6s ease;
+}
+
+.game-letter-btn.incorrect {
+    background: linear-gradient(45deg, #eb3349, #f45c43);
+    animation: incorrectAnswer 0.6s ease;
+}
+
+@keyframes correctAnswer {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes incorrectAnswer {
+    0%, 20%, 40%, 60%, 80%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+}
+
+.game-btn {
+    background: linear-gradient(45deg, #56ab2f, #a8e063);
+}
+
+/* 测验模式样式 */
+.test-area {
+    background: white;
+    border-radius: 30px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.test-area h3 {
+    color: #ff6b6b;
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+}
+
+.test-question {
+    margin-bottom: 2rem;
+}
+
+.test-question p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.test-letter-display {
+    font-size: 5rem;
+    font-weight: 700;
+    color: #4facfe;
+    margin-bottom: 1rem;
+    animation: pulse 2s infinite;
+}
+
+.test-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+    max-width: 400px;
+    margin: 0 auto 2rem;
+}
+
+.test-option-btn {
+    background: linear-gradient(45deg, #a8edea, #fed6e3);
+    border: none;
+    border-radius: 15px;
+    padding: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.test-option-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.test-option-btn.selected {
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    color: white;
+}
+
+.test-result {
+    background: #f8f9fa;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.result-message {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.result-message.correct {
+    color: #56ab2f;
+}
+
+.result-message.incorrect {
+    color: #eb3349;
+}
+
+/* 测验类型选择器 */
+.test-type-selector {
+    text-align: center;
+    padding: 2rem;
+}
+
+.test-type-selector p {
+    font-size: 1.3rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.test-type-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .test-type-buttons {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+    }
+}
+
+.test-type-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 1.5rem 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.test-type-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.test-type-btn:active {
+    transform: translateY(0);
+}
+
+/* 测验内容区域 */
+.test-content {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.test-question {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.test-question p {
+    font-size: 1.3rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.test-letter-display {
+    font-size: 5rem;
+    font-weight: 700;
+    color: #ff6b6b;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: pulse 2s infinite;
+}
+
+.test-emoji-display {
+    font-size: 6rem;
+    margin-bottom: 1.5rem;
+    animation: bounce 2s infinite;
+}
+
+.test-word-hint {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #4facfe;
+    letter-spacing: 0.5rem;
+    font-family: 'Courier New', monospace;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.sound-control {
+    margin: 2rem 0;
+}
+
+/* 单词输入区域 */
+.word-input-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.word-input {
+    padding: 1rem 1.5rem;
+    border: 3px solid #4facfe;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    font-family: 'Fredoka', sans-serif;
+    text-align: center;
+    min-width: 200px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.word-input:focus {
+    outline: none;
+    border-color: #ff6b6b;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+}
+
+/* 测验选项 */
+.test-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.test-option-btn {
+    background: linear-gradient(45deg, #a8edea, #fed6e3);
+    border: none;
+    border-radius: 15px;
+    padding: 1rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.test-option-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.test-option-btn.selected {
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    color: white;
+}
+
+.test-option-btn.correct {
+    background: linear-gradient(45deg, #56ab2f, #a8e063);
+    color: white;
+    animation: correctAnswer 0.6s ease;
+}
+
+.test-option-btn.incorrect {
+    background: linear-gradient(45deg, #eb3349, #f45c43);
+    color: white;
+    animation: incorrectAnswer 0.6s ease;
+}
+
+/* 测验结果 */
+.test-result {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.result-message {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.result-message.correct {
+    color: #56ab2f;
+}
+
+.result-message.incorrect {
+    color: #eb3349;
+}
+
+.result-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4facfe;
+}
+
+.result-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* 测验控制 */
+.test-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    margin-top: 2rem;
+}
+
+.test-progress {
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: 600;
+}
+
+.test-score {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ff6b6b;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .test-type-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .test-options {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .word-input-area {
+        flex-direction: column;
+    }
+
+    .word-input {
+        min-width: 250px;
+    }
+
+    .result-stats {
+        flex-direction: column;
+    }
+
+    .test-controls {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .test-letter-display {
+        font-size: 4rem;
+    }
+
+    .test-emoji-display {
+        font-size: 5rem;
+    }
+
+    .test-word-hint {
+        font-size: 1.5rem;
+    }
+}
+
+/* 页脚样式 */
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 30px 30px 0 0;
+    margin-top: 3rem;
+}
+
+footer p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .letter-big {
+        font-size: 4rem;
+    }
+
+    .test-letter-display {
+        font-size: 3rem;
+    }
+
+    .practice-letter {
+        font-size: 3rem;
+    }
+
+    .letter-card {
+        padding: 2rem 1rem;
+    }
+
+    .writing-canvas {
+        width: 100%;
+        height: 300px;
+    }
+
+    .game-letters {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .test-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .letter-controls {
+        gap: 1rem;
+    }
+
+    .control-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .letter-big {
+        font-size: 3rem;
+    }
+
+    .mode-selector {
+        gap: 0.5rem;
+    }
+
+    .mode-btn {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .game-letters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .letter-examples {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* 加载动画 */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

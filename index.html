@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语字母学习乐园</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>🌟 英语字母学习乐园 🌟</h1>
+        <p>让学习字母变得有趣！</p>
+    </header>
+
+    <nav class="mode-selector">
+        <button class="mode-btn active" data-mode="learn">📚 学习字母</button>
+        <button class="mode-btn" data-mode="practice">✏️ 练习书写</button>
+        <button class="mode-btn" data-mode="game">🎮 字母游戏</button>
+        <button class="mode-btn" data-mode="test">📝 小测验</button>
+    </nav>
+
+    <main>
+        <!-- 学习字母模式 -->
+        <section id="learn-mode" class="mode-content active">
+            <div class="alphabet-display">
+                <div class="letter-card" id="current-letter">
+                    <div class="letter-big-container">
+                        <div class="letter-big uppercase">A</div>
+                        <div class="letter-big lowercase">a</div>
+                    </div>
+                    <div class="letter-phonetic">/eɪ/</div>
+                    <div class="letter-examples">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="letter-controls">
+                <button id="prev-letter" class="control-btn">⬅️ 上一个</button>
+                <button id="play-sound" class="control-btn sound-btn">🔊 发音</button>
+                <button id="next-letter" class="control-btn">下一个 ➡️</button>
+            </div>
+
+            <div class="voice-selector">
+                <label for="voice-select">🎙️ 选择语音:</label>
+                <select id="voice-select" class="voice-dropdown">
+                    <option value="">自动选择</option>
+                </select>
+                <button id="test-voice" class="control-btn" style="margin-left: 1rem;">测试语音</button>
+            </div>
+
+            <div class="alphabet-grid">
+                <div class="grid-title">快速导航</div>
+                <div class="letters-grid" id="letters-grid">
+                    <!-- 字母网格将通过JavaScript生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 练习书写模式 -->
+        <section id="practice-mode" class="mode-content">
+            <div class="practice-area">
+                <h3>练习书写字母</h3>
+                <div class="case-selector">
+                    <label class="case-toggle">
+                        <input type="radio" name="letter-case" value="uppercase" id="uppercase-radio" checked>
+                        <span class="case-option uppercase">大写 A</span>
+                    </label>
+                    <label class="case-toggle">
+                        <input type="radio" name="letter-case" value="lowercase" id="lowercase-radio">
+                        <span class="case-option lowercase">小写 a</span>
+                    </label>
+                </div>
+                <div class="practice-letter-display">
+                    <div class="practice-letter" id="practice-letter">A</div>
+                    <div class="writing-guide">按照箭头方向书写</div>
+                </div>
+                <canvas id="writing-canvas" class="writing-canvas"></canvas>
+                <div class="practice-controls">
+                    <button id="clear-canvas" class="control-btn">🗑️ 清除</button>
+                    <button id="show-guide" class="control-btn">💡 显示笔画</button>
+                    <button id="next-practice" class="control-btn">下一个 ➡️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 字母游戏模式 -->
+        <section id="game-mode" class="mode-content">
+            <!-- 游戏选择 -->
+            <div class="game-selector">
+                <h3>选择游戏</h3>
+                <div class="game-type-buttons">
+                    <button class="game-type-btn active" data-game="recognition">🎯 字母识别</button>
+                    <button class="game-type-btn" data-game="snake">🐍 字母贪吃蛇</button>
+                </div>
+            </div>
+
+            <!-- 字母识别游戏 -->
+            <div id="recognition-game" class="game-content active">
+                <div class="game-area">
+                    <h3>找出字母</h3>
+                    <div class="game-instruction">
+                        <p>点击听到的字母！</p>
+                        <div class="game-score">得分: <span id="score">0</span></div>
+                    </div>
+                    <div class="game-letters" id="game-letters">
+                        <!-- 游戏字母选项 -->
+                    </div>
+                    <div class="game-controls">
+                        <button id="start-game" class="control-btn game-btn">🎮 开始游戏</button>
+                        <button id="play-game-sound" class="control-btn sound-btn" style="display:none;">🔊 再听一次</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 贪吃蛇游戏 -->
+            <div id="snake-game" class="game-content">
+                <div class="game-area">
+                    <h3>字母贪吃蛇</h3>
+                    <div class="game-instruction">
+                        <p>🐍 用鼠标拖动控制蛇吃字母！碰到边界会穿越到另一边</p>
+                        <div class="game-stats">
+                            <div class="stat-item">得分: <span id="snake-score">0</span></div>
+                            <div class="stat-item">当前字母: <span id="current-target-letter">A</span></div>
+                            <div class="stat-item">已收集: <span id="collected-letters">A</span></div>
+                        </div>
+                    </div>
+                    <div class="snake-game-container">
+                        <div class="drag-indicator" id="drag-indicator" style="display: none;">👆 拖动控制</div>
+                        <canvas id="snake-canvas" width="600" height="600"></canvas>
+                        <div class="game-overlay" id="game-overlay">
+                            <div class="overlay-content">
+                                <h3 id="overlay-title">字母贪吃蛇</h3>
+                                <p id="overlay-message">用鼠标拖动控制蛇吃字母</p>
+                                <button id="start-snake" class="control-btn game-btn">🎮 开始游戏</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="snake-controls">
+                        <div class="control-info">
+                            <p>🎮 使用鼠标拖动控制 | 👆 触摸屏也可以哦</p>
+                        </div>
+                        <div class="mobile-controls">
+                            <button class="control-btn snake-control" data-direction="up">⬆️</button>
+                            <div class="horizontal-controls">
+                                <button class="control-btn snake-control" data-direction="left">⬅️</button>
+                                <button class="control-btn snake-control" data-direction="down">⬇️</button>
+                                <button class="control-btn snake-control" data-direction="right">➡️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 测验模式 -->
+        <section id="test-mode" class="mode-content">
+            <div class="test-area">
+                <h3>趣味测验</h3>
+
+                <!-- 测验类型选择 -->
+                <div class="test-type-selector" id="test-type-selector">
+                    <p>选择测验类型：</p>
+                    <div class="test-type-buttons">
+                        <button class="test-type-btn" data-type="word">📝 单词拼写</button>
+                        <button class="test-type-btn" data-type="phonetic">🔊 听音辨字</button>
+                        <button class="test-type-btn" data-type="picture">🖼️ 看图选词</button>
+                    </div>
+                </div>
+
+  
+                <!-- 单词拼写测验 -->
+                <div class="test-content" id="word-test" style="display: none;">
+                    <div class="test-question">
+                        <p>看图拼写单词：</p>
+                        <div class="test-emoji-display">🍎</div>
+                        <div class="test-word-hint">A_ _ _ _</div>
+                    </div>
+                    <div class="word-input-area">
+                        <input type="text" id="word-input" class="word-input" placeholder="输入答案">
+                        <button id="check-word" class="control-btn">检查答案</button>
+                    </div>
+                </div>
+
+                <!-- 听音辨字测验 -->
+                <div class="test-content" id="phonetic-test" style="display: none;">
+                    <div class="test-question">
+                        <p>听发音，选择正确的字母：</p>
+                        <div class="sound-control">
+                            <button id="play-test-sound" class="control-btn sound-btn">🔊 播放发音</button>
+                        </div>
+                    </div>
+                    <div class="test-options" id="phonetic-options">
+                        <!-- 选项 -->
+                    </div>
+                </div>
+
+                <!-- 看图选词测验 -->
+                <div class="test-content" id="picture-test" style="display: none;">
+                    <div class="test-question">
+                        <p>这是什么？</p>
+                        <div class="test-emoji-display">🍎</div>
+                    </div>
+                    <div class="test-options" id="picture-options">
+                        <!-- 选项 -->
+                    </div>
+                </div>
+
+                <!-- 测验结果 -->
+                <div class="test-result" id="test-result" style="display: none;">
+                    <div class="result-message"></div>
+                    <div class="result-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">正确率：</span>
+                            <span class="stat-value" id="accuracy">0%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">用时：</span>
+                            <span class="stat-value" id="time-taken">0秒</span>
+                        </div>
+                    </div>
+                    <div class="result-buttons">
+                        <button id="next-question" class="control-btn">下一题 ➡️</button>
+                        <button id="restart-test" class="control-btn">🔄 重新开始</button>
+                    </div>
+                </div>
+
+                <!-- 测验控制 -->
+                <div class="test-controls" id="test-controls" style="display: none;">
+                    <div class="test-progress">
+                        题目 <span id="current-question">1</span> / <span id="total-questions">5</span>
+                    </div>
+                    <div class="test-score">
+                        得分: <span id="test-score">0</span>分
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>💖 专为小朋友设计的英语学习工具 💖</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
