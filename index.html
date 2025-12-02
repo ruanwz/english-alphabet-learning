@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <header>
         <h1>🌟 英语字母学习乐园 🌟</h1>
@@ -23,6 +25,22 @@
     <main>
         <!-- 学习字母模式 -->
         <section id="learn-mode" class="mode-content active">
+            <div class="learn-controls">
+                <div class="case-selector-main">
+                    <label class="case-option-main">
+                        <input type="radio" name="display-case" value="both" checked>
+                        <span>Aa</span>
+                    </label>
+                    <label class="case-option-main">
+                        <input type="radio" name="display-case" value="uppercase">
+                        <span>A</span>
+                    </label>
+                    <label class="case-option-main">
+                        <input type="radio" name="display-case" value="lowercase">
+                        <span>a</span>
+                    </label>
+                </div>
+            </div>
             <div class="alphabet-display">
                 <div class="letter-card" id="current-letter">
                     <div class="letter-big-container">
@@ -100,6 +118,22 @@
             <div id="recognition-game" class="game-content active">
                 <div class="game-area">
                     <h3>找出字母</h3>
+                    <div class="learn-controls">
+                        <div class="case-selector-main">
+                            <label class="case-option-main">
+                                <input type="radio" name="display-case-game" value="both" checked>
+                                <span>Aa</span>
+                            </label>
+                            <label class="case-option-main">
+                                <input type="radio" name="display-case-game" value="uppercase">
+                                <span>A</span>
+                            </label>
+                            <label class="case-option-main">
+                                <input type="radio" name="display-case-game" value="lowercase">
+                                <span>a</span>
+                            </label>
+                        </div>
+                    </div>
                     <div class="game-instruction">
                         <p>点击听到的字母！</p>
                         <div class="game-score">得分: <span id="score">0</span></div>
@@ -109,7 +143,8 @@
                     </div>
                     <div class="game-controls">
                         <button id="start-game" class="control-btn game-btn">🎮 开始游戏</button>
-                        <button id="play-game-sound" class="control-btn sound-btn" style="display:none;">🔊 再听一次</button>
+                        <button id="play-game-sound" class="control-btn sound-btn" style="display:none;">🔊
+                            再听一次</button>
                     </div>
                 </div>
             </div>
@@ -169,7 +204,7 @@
                     </div>
                 </div>
 
-  
+
                 <!-- 单词拼写测验 -->
                 <div class="test-content" id="word-test" style="display: none;">
                     <div class="test-question">
@@ -245,4 +280,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>

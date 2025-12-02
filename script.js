@@ -240,6 +240,7 @@ const alphabetData = {
 let currentLetterIndex = 0;
 const letters = Object.keys(alphabetData);
 let currentMode = 'learn';
+let currentCaseMode = 'both'; // 'both', 'uppercase', 'lowercase'
 let gameScore = 0;
 let currentGameLetter = null;
 let testQuestions = [];
@@ -251,7 +252,7 @@ const modeButtons = document.querySelectorAll('.mode-btn');
 const modeContents = document.querySelectorAll('.mode-content');
 
 // 初始化应用
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     initializeApp();
 });
 
@@ -273,7 +274,7 @@ function initializeSpeech() {
         console.log('Speech synthesis supported');
 
         // 设置语音加载事件监听器
-        speechSynthesis.onvoiceschanged = function() {
+        speechSynthesis.onvoiceschanged = function () {
             const voices = speechSynthesis.getVoices();
             console.log('Voices loaded:', voices.length);
             if (voices.length > 0) {
@@ -333,6 +334,7 @@ function populateVoiceSelector(voices) {
 
             // 高亮推荐的语音
             if (voice.name.toLowerCase().includes('tingting') ||
+                voice.name.toLowerCase().includes('eddy') ||
                 (voice.name.toLowerCase().includes('fred') && lang === 'en-US') ||
                 (lang === 'en-US' && isRecommendedVoice(voice))) {
                 option.textContent += ' ⭐';
@@ -372,12 +374,13 @@ function getLanguageName(langCode) {
 function isRecommendedVoice(voice) {
     const name = voice.name.toLowerCase();
     return name.includes('samantha') ||
-           name.includes('karen') ||
-           name.includes('victoria') ||
-           name.includes('susan') ||
-           name.includes('zira') ||
-           name.includes('fred') ||
-           (name.includes('google') && !name.includes('male'));
+        name.includes('karen') ||
+        name.includes('victoria') ||
+        name.includes('susan') ||
+        name.includes('zira') ||
+        name.includes('fred') ||
+        name.includes('eddy') ||
+        (name.includes('google') && !name.includes('male'));
 }
 
 function handleVoiceSelection(event) {
@@ -455,7 +458,7 @@ function testVoice(voiceName) {
 // 模式切换功能
 function setupModeSwitching() {
     modeButtons.forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const mode = this.dataset.mode;
             switchMode(mode);
         });
@@ -488,6 +491,20 @@ function setupLearnMode() {
     document.getElementById('play-sound').addEventListener('click', playLetterSound);
     document.getElementById('test-voice').addEventListener('click', testCurrentVoice);
     document.getElementById('voice-select').addEventListener('change', handleVoiceSelection);
+
+    // Case selection listeners
+    document.querySelectorAll('input[name="display-case"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            currentCaseMode = e.target.value;
+            updateLetterDisplay();
+
+            // Sync with Game Mode controls
+            const gameRadio = document.querySelector(`input[name="display-case-game"][value="${currentCaseMode}"]`);
+            if (gameRadio) gameRadio.checked = true;
+
+            updateGameLettersDisplay();
+        });
+    });
 }
 
 function createAlphabetGrid() {
@@ -506,6 +523,15 @@ function createAlphabetGrid() {
 function updateLetterDisplay() {
     const currentLetter = letters[currentLetterIndex];
     const data = alphabetData[currentLetter];
+
+    // Update case display classes
+    const displayContainer = document.querySelector('.alphabet-display');
+    displayContainer.classList.remove('show-uppercase', 'show-lowercase');
+    if (currentCaseMode === 'uppercase') {
+        displayContainer.classList.add('show-uppercase');
+    } else if (currentCaseMode === 'lowercase') {
+        displayContainer.classList.add('show-lowercase');
+    }
 
     // 更新大小写字母显示
     document.querySelector('.letter-big.uppercase').textContent = currentLetter;
@@ -630,14 +656,25 @@ function speakText(text, type = 'word') {
 
                 // 如果没有保存的偏好，使用智能选择
                 if (!selectedVoice) {
-                    // 优先级1: Fred 英语美式语音 (如果可用)
-                    const fredVoice = voices.find(voice =>
-                        voice.name.toLowerCase().includes('fred') &&
-                        voice.lang === 'en-US'
+                    // 优先级0: Eddy (用户指定首选)
+                    const eddyVoice = voices.find(voice =>
+                        voice.name.toLowerCase().includes('eddy')
                     );
-                    if (fredVoice) {
-                        selectedVoice = fredVoice;
-                        console.log('Using Fred US English voice:', selectedVoice.name);
+                    if (eddyVoice) {
+                        selectedVoice = eddyVoice;
+                        console.log('Using Eddy voice:', selectedVoice.name);
+                    }
+
+                    // 优先级1: Fred 英语美式语音 (如果可用)
+                    if (!selectedVoice) {
+                        const fredVoice = voices.find(voice =>
+                            voice.name.toLowerCase().includes('fred') &&
+                            voice.lang === 'en-US'
+                        );
+                        if (fredVoice) {
+                            selectedVoice = fredVoice;
+                            console.log('Using Fred US English voice:', selectedVoice.name);
+                        }
                     }
 
                     // 优先级2: 美式英语女声 - 排除机械感强的声音
@@ -645,23 +682,23 @@ function speakText(text, type = 'word') {
                         const femaleUSVoices = voices.filter(voice => {
                             const isUS = voice.lang === 'en-US';
                             const isFemale = voice.name.toLowerCase().includes('female') ||
-                                             voice.name.toLowerCase().includes('woman') ||
-                                             voice.name.toLowerCase().includes('girl') ||
-                                             !voice.name.toLowerCase().includes('male') &&
-                                             !voice.name.toLowerCase().includes('man') &&
-                                             !voice.name.toLowerCase().includes('albert') &&
-                                             !voice.name.toLowerCase().includes('alex') &&
-                                             !voice.name.toLowerCase().includes('daniel') &&
-                                             !voice.name.toLowerCase().includes('ralph');
+                                voice.name.toLowerCase().includes('woman') ||
+                                voice.name.toLowerCase().includes('girl') ||
+                                !voice.name.toLowerCase().includes('male') &&
+                                !voice.name.toLowerCase().includes('man') &&
+                                !voice.name.toLowerCase().includes('albert') &&
+                                !voice.name.toLowerCase().includes('alex') &&
+                                !voice.name.toLowerCase().includes('daniel') &&
+                                !voice.name.toLowerCase().includes('ralph');
 
                             // 优先选择自然的声音名称
                             const isNatural = voice.name.toLowerCase().includes('samantha') ||
-                                             voice.name.toLowerCase().includes('karen') ||
-                                             voice.name.toLowerCase().includes('susan') ||
-                                             voice.name.toLowerCase().includes('monica') ||
-                                             voice.name.toLowerCase().includes('victoria') ||
-                                             voice.name.includes('Microsoft') ||
-                                             voice.name.includes('Google');
+                                voice.name.toLowerCase().includes('karen') ||
+                                voice.name.toLowerCase().includes('susan') ||
+                                voice.name.toLowerCase().includes('monica') ||
+                                voice.name.toLowerCase().includes('victoria') ||
+                                voice.name.includes('Microsoft') ||
+                                voice.name.includes('Google');
 
                             return isUS && isFemale;
                         });
@@ -694,9 +731,9 @@ function speakText(text, type = 'word') {
                             voice.lang === 'en-US' &&
                             voice.name.toLowerCase().includes('microsoft') &&
                             (voice.name.toLowerCase().includes('female') ||
-                             voice.name.toLowerCase().includes('zira') ||
-                             voice.name.toLowerCase().includes('susan') ||
-                             voice.name.toLowerCase().includes('jenny'))
+                                voice.name.toLowerCase().includes('zira') ||
+                                voice.name.toLowerCase().includes('susan') ||
+                                voice.name.toLowerCase().includes('jenny'))
                         );
                         if (msFemaleUS) {
                             selectedVoice = msFemaleUS;
@@ -864,13 +901,13 @@ function setupPracticeMode() {
     document.getElementById('next-practice').addEventListener('click', nextPracticeLetter);
 
     // 大小写切换功能
-    document.getElementById('uppercase-radio').addEventListener('change', function() {
+    document.getElementById('uppercase-radio').addEventListener('change', function () {
         if (this.checked) {
             updatePracticeLetterDisplay('uppercase');
         }
     });
 
-    document.getElementById('lowercase-radio').addEventListener('change', function() {
+    document.getElementById('lowercase-radio').addEventListener('change', function () {
         if (this.checked) {
             updatePracticeLetterDisplay('lowercase');
         }
@@ -924,7 +961,7 @@ function initializePracticeCanvas() {
         e.preventDefault();
         const touch = e.touches[0];
         const mouseEvent = new MouseEvent(e.type === 'touchstart' ? 'mousedown' :
-                                         e.type === 'touchmove' ? 'mousemove' : 'mouseup', {
+            e.type === 'touchmove' ? 'mousemove' : 'mouseup', {
             clientX: touch.clientX,
             clientY: touch.clientY
         });
@@ -974,7 +1011,7 @@ function drawLetterGuide(ctx, letter) {
     ctx.setLineDash([5, 5]);
 
     // 字母笔画指导
-    switch(letter) {
+    switch (letter) {
         // 大写字母
         case 'A':
             // 左斜线
@@ -1327,13 +1364,28 @@ function setupGameMode() {
 
     // 游戏类型切换
     document.querySelectorAll('.game-type-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
+        btn.addEventListener('click', function () {
             switchGameType(this.dataset.game);
         });
     });
 
     // 贪吃蛇游戏控制
     setupSnakeGame();
+
+    // Game Case selection listeners
+    document.querySelectorAll('input[name="display-case-game"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            currentCaseMode = e.target.value;
+            updateGameLettersDisplay();
+
+            // Sync with Learn Mode controls if possible (optional but nice)
+            const learnRadio = document.querySelector(`input[name="display-case"][value="${currentCaseMode}"]`);
+            if (learnRadio) learnRadio.checked = true;
+
+            // Also update Learn Mode display if it's in background
+            updateLetterDisplay();
+        });
+    });
 }
 
 function startGame() {
@@ -1358,9 +1410,32 @@ function generateGameLetters() {
     gameLetters.forEach(letter => {
         const button = document.createElement('button');
         button.className = 'game-letter-btn';
-        button.textContent = letter;
+        button.dataset.letter = letter; // Store letter for updates
+
+        // Set initial text based on mode
+        button.textContent = getCaseDisplay(letter);
+
         button.addEventListener('click', () => checkGameAnswer(letter, button));
         container.appendChild(button);
+    });
+}
+
+function getCaseDisplay(letter) {
+    if (currentCaseMode === 'lowercase') {
+        return letter.toLowerCase();
+    } else if (currentCaseMode === 'both') {
+        return `${letter}${letter.toLowerCase()}`;
+    }
+    return letter; // uppercase
+}
+
+function updateGameLettersDisplay() {
+    const buttons = document.querySelectorAll('.game-letter-btn');
+    buttons.forEach(btn => {
+        const letter = btn.dataset.letter;
+        if (letter) {
+            btn.textContent = getCaseDisplay(letter);
+        }
     });
 }
 
@@ -1394,7 +1469,7 @@ function checkGameAnswer(letter, button) {
 function setupTestMode() {
     // 测验类型选择按钮
     document.querySelectorAll('.test-type-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
+        btn.addEventListener('click', function () {
             const testType = this.dataset.type;
             startNewTest(testType);
         });
@@ -1406,7 +1481,7 @@ function setupTestMode() {
 
     // 单词拼写测验
     document.getElementById('check-word').addEventListener('click', checkWordSpelling);
-    document.getElementById('word-input').addEventListener('keypress', function(e) {
+    document.getElementById('word-input').addEventListener('keypress', function (e) {
         if (e.key === 'Enter') {
             checkWordSpelling();
         }
@@ -1434,7 +1509,7 @@ function startNewTest(testType) {
     document.getElementById('test-result').style.display = 'none';
 
     // 根据类型生成题目
-    switch(testType) {
+    switch (testType) {
         case 'word':
             generateWordQuestions();
             break;
@@ -1492,8 +1567,8 @@ function generatePhoneticQuestions() {
     for (let i = 0; i < 5; i++) {
         const correctLetter = shuffledLetters[i];
         const wrongLetters = letters.filter(l => l !== correctLetter)
-                                   .sort(() => 0.5 - Math.random())
-                                   .slice(0, 3);
+            .sort(() => 0.5 - Math.random())
+            .slice(0, 3);
 
         testQuestions.push({
             type: 'phonetic',
@@ -1522,8 +1597,8 @@ function generatePictureQuestions() {
     for (let i = 0; i < 5 && i < shuffledWords.length; i++) {
         const correctWord = shuffledWords[i];
         const wrongWords = allWords.filter(w => w.word !== correctWord.word)
-                                  .sort(() => 0.5 - Math.random())
-                                  .slice(0, 3);
+            .sort(() => 0.5 - Math.random())
+            .slice(0, 3);
 
         testQuestions.push({
             type: 'picture',
@@ -1794,9 +1869,9 @@ let snakeGame = {
     ctx: null,
     gridSize: 30,
     tileCount: 20,
-    snake: [{x: 10, y: 10}],
-    direction: {x: 0, y: 0},
-    food: {x: 15, y: 15, letter: 'A'},
+    snake: [{ x: 10, y: 10 }],
+    direction: { x: 0, y: 0 },
+    food: { x: 15, y: 15, letter: 'A' },
     score: 0,
     gameRunning: false,
     gamePaused: false,
@@ -1816,7 +1891,7 @@ let snakeGame = {
 
 function setupSnakeGame() {
     // 开始按钮
-    document.getElementById('start-snake').addEventListener('click', function() {
+    document.getElementById('start-snake').addEventListener('click', function () {
         if (!snakeGame.gameRunning) {
             startSnakeGame();
         } else {
@@ -1826,7 +1901,7 @@ function setupSnakeGame() {
 
     // 移动端控制按钮
     document.querySelectorAll('.snake-control').forEach(btn => {
-        btn.addEventListener('click', function() {
+        btn.addEventListener('click', function () {
             if (!snakeGame.gameRunning || snakeGame.gamePaused) return;
 
             const direction = this.dataset.direction;
@@ -1837,25 +1912,25 @@ function setupSnakeGame() {
 
 // 设置蛇的方向（统一的方向设置函数）
 function setSnakeDirection(direction) {
-    switch(direction) {
+    switch (direction) {
         case 'up':
             if (snakeGame.direction.y === 0) {
-                snakeGame.direction = {x: 0, y: -1};
+                snakeGame.direction = { x: 0, y: -1 };
             }
             break;
         case 'down':
             if (snakeGame.direction.y === 0) {
-                snakeGame.direction = {x: 0, y: 1};
+                snakeGame.direction = { x: 0, y: 1 };
             }
             break;
         case 'left':
             if (snakeGame.direction.x === 0) {
-                snakeGame.direction = {x: -1, y: 0};
+                snakeGame.direction = { x: -1, y: 0 };
             }
             break;
         case 'right':
             if (snakeGame.direction.x === 0) {
-                snakeGame.direction = {x: 1, y: 0};
+                snakeGame.direction = { x: 1, y: 0 };
             }
             break;
     }
@@ -1911,8 +1986,8 @@ function setupDragControls() {
     snakeGame.canvas.addEventListener('mouseleave', handleDragEnd);
 
     // 触摸事件
-    snakeGame.canvas.addEventListener('touchstart', handleDragStart, {passive: false});
-    snakeGame.canvas.addEventListener('touchmove', handleDragMove, {passive: false});
+    snakeGame.canvas.addEventListener('touchstart', handleDragStart, { passive: false });
+    snakeGame.canvas.addEventListener('touchmove', handleDragMove, { passive: false });
     snakeGame.canvas.addEventListener('touchend', handleDragEnd);
     snakeGame.canvas.addEventListener('touchcancel', handleDragEnd);
 }
@@ -2090,8 +2165,8 @@ function drawSnakeGameStartScreen() {
 
 function startSnakeGame() {
     // 重置游戏状态
-    snakeGame.snake = [{x: Math.floor(snakeGame.tileCount / 2), y: Math.floor(snakeGame.tileCount / 2)}];
-    snakeGame.direction = {x: 0, y: 0};
+    snakeGame.snake = [{ x: Math.floor(snakeGame.tileCount / 2), y: Math.floor(snakeGame.tileCount / 2) }];
+    snakeGame.direction = { x: 0, y: 0 };
     snakeGame.score = 0;
     snakeGame.currentLetterIndex = 0;
     snakeGame.collectedLetters = [];
@@ -2142,7 +2217,7 @@ function updateSnakeGame() {
     if (snakeGame.direction.x === 0 && snakeGame.direction.y === 0) return;
 
     // 计算新头部位置
-    const head = {...snakeGame.snake[0]};
+    const head = { ...snakeGame.snake[0] };
     head.x += snakeGame.direction.x;
     head.y += snakeGame.direction.y;
 
@@ -2338,8 +2413,8 @@ function resetSnakeGame() {
     }
 
     // 重置游戏状态
-    snakeGame.snake = [{x: Math.floor(snakeGame.tileCount / 2), y: Math.floor(snakeGame.tileCount / 2)}];
-    snakeGame.direction = {x: 0, y: 0};
+    snakeGame.snake = [{ x: Math.floor(snakeGame.tileCount / 2), y: Math.floor(snakeGame.tileCount / 2) }];
+    snakeGame.direction = { x: 0, y: 0 };
     snakeGame.score = 0;
     snakeGame.currentLetterIndex = 0;
     snakeGame.collectedLetters = [];
